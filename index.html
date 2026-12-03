@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книжный круг — обмен книгами</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+<header><div class="container nav"><a class="logo" href="#">Книжный<span> круг</span></a><nav class="links" aria-label="Навигация"><a href="#catalog">Каталог</a><a href="#surprise">Книжная рулетка</a><button class="button secondary" type="button" id="accountButton">Войти</button><a class="button" href="#add" id="navAdd">Добавить книгу</a></nav></div></header>
+<main>
+<section class="hero"><div class="container hero-inner"><div class="hero-copy"><div class="small">Книги, которые находят новых читателей</div><h1>Хорошие истории созданы, чтобы ими делиться</h1><p>Обменивайтесь прочитанными книгами, находите новые и знакомьтесь с теми, кто тоже любит читать.</p><a class="button" href="#catalog">Посмотреть книги</a></div><div class="books-art" aria-hidden="true"><div class="book-shape"></div><div class="book-shape"></div><div class="book-shape"></div><div class="book-shape"></div></div></div></section>
+<section class="section" id="catalog"><div class="container"><div class="section-head"><div><h2>Книжная полка</h2><p class="muted">Выберите книгу, которая вам интересна</p></div></div><div class="filters"><input id="search" type="search" placeholder="Поиск по названию или автору" aria-label="Поиск книг"><select id="genre" aria-label="Жанр"><option value="">Все жанры</option><option>Классика</option><option>Роман</option><option>Фантастика</option><option>Приключения</option><option>Другое</option></select></div><div class="grid" id="books"></div><p class="empty" id="empty" hidden>Книги не найдены. Попробуйте изменить поиск или выбрать другой жанр.</p></div></section>
+<section class="section surprise" id="surprise"><div class="container surprise-inner"><div><p class="surprise-label">Для тех, кто не знает, что читать</p><h2>Пусть книга<br>выберет вас</h2><p>Иногда лучшая находка ждёт там, где её совсем не ищешь.</p><button class="button" id="randomBook" type="button">Испытать удачу</button></div><div class="ticket" aria-live="polite"><span>Книжная рулетка</span><p id="randomResult">Нажмите на кнопку — и здесь появится случайная книга с полки.</p><a id="randomLink" href="#catalog" hidden>Посмотреть в каталоге</a></div></div></section>
+<section class="section"><div class="container"><div class="join"><div><h2>На вашей полке есть прочитанная книга?</h2><p>Подарите ей возможность найти нового читателя.</p></div><button class="button" id="addBook">Добавить книгу</button></div></div></section>
+</main>
+<footer><div class="container footer"><span class="logo">Книжный<span> круг</span></span><span>Делимся книгами и историями</span></div></footer>
+<dialog id="addDialog"><h2>Добавить книгу</h2><p class="notice">Заполните данные о книге. Объявление сохранится в этом браузере.</p><form id="bookForm" class="form"><label>Название<input name="title" required maxlength="70"></label><label>Автор<input name="author" required maxlength="70"></label><label>Жанр<select name="genre"><option>Классика</option><option>Роман</option><option>Фантастика</option><option>Приключения</option><option>Другое</option></select></label><label>Город<input name="city" required maxlength="50"></label><label>Контакт для связи<input name="contact" required maxlength="100" placeholder="Например, телефон или email"></label><div class="actions"><button class="button" type="submit">Добавить</button><button class="button secondary" type="button" id="closeAdd">Отмена</button></div></form></dialog>
+<dialog id="contactDialog"><h2>Обмен книгой</h2><p id="contactText" class="notice"></p><button class="button" id="closeContact">Понятно</button></dialog>
+<dialog id="accountDialog">
+  <div id="authView">
+    <h2 id="authTitle">Вход</h2>
+    <p class="notice">Учебная версия: аккаунты хранятся только в этом браузере. Не используйте настоящий пароль.</p>
+    <form class="form" id="authForm">
+      <label id="nameLabel" hidden>Имя<input name="name" maxlength="40"></label>
+      <label>Электронная почта<input name="email" type="email" required maxlength="100"></label>
+      <label>Пароль<input name="password" type="password" required minlength="4" maxlength="100"></label>
+      <p id="authError" role="alert"></p>
+      <div class="actions"><button class="button" id="authSubmit" type="submit">Войти</button><button class="button secondary" type="button" id="toggleAuth">Регистрация</button></div>
+    </form>
+  </div>
+  <div id="profileView" hidden>
+    <h2>Мой профиль</h2>
+    <p>Имя: <strong id="profileName"></strong></p>
+    <p>Почта: <span id="profileEmail"></span></p>
+    <p class="notice">Этот профиль доступен только в данном браузере.</p>
+    <button type="button" class="button secondary" id="logout">Выйти</button>
+  </div>
+  <button type="button" class="button secondary" id="closeAccount">Закрыть</button>
+</dialog>
+</body>
+</html>
